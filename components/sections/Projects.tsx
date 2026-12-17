@@ -3,7 +3,7 @@ import Section from "./Section";
 import { projects, type Project } from "@/lib/data";
 
 const rowClass =
-  "group grid gap-x-6 gap-y-3 py-8 sm:py-10 transition-colors duration-500 hover:bg-white/[0.02]";
+  "group grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-x-6 gap-y-3 py-8 sm:py-10 transition-colors duration-500 hover:bg-white/[0.02]";
 
 const newTab = <span className="sr-only">(abre en una pestaña nueva)</span>;
 
@@ -24,35 +24,43 @@ function ProjectInfo({ name, description, tech }: Project) {
   );
 }
 
-// Toda la fila es un único link
 function LinkRow(p: Project) {
+  const href = p.url ?? p.repo;
+  const label = p.url ? "Ver demo" : "Ver código";
+
   return (
     <a
-      href={p.url}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${rowClass} grid-cols-[1fr_auto] focus-visible:bg-white/[0.02]`}
+      className={`${rowClass} focus-visible:bg-white/[0.02]`}
     >
       <ProjectInfo {...p} />
-      <span
-        aria-hidden="true"
-        className="col-start-2 row-start-1 row-span-3 self-start text-2xl sm:text-4xl text-zinc-500 transition duration-500 group-hover:text-white group-hover:translate-x-1 group-hover:-translate-y-1 group-focus-visible:text-white"
-      >
-        ↗
+      <span className="flex items-center gap-3 whitespace-nowrap text-zinc-500 transition-colors duration-500 group-hover:text-white group-focus-visible:text-white sm:col-start-2 sm:row-start-1 sm:row-span-3 sm:self-start">
+        <span className="font-mono text-xs uppercase tracking-widest">
+          {label}
+        </span>
+        <span
+          aria-hidden="true"
+          className="text-xl sm:text-4xl transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
+        >
+          ↗
+        </span>
       </span>
       {newTab}
     </a>
   );
 }
 
-function DemoRepoRow(p: Project & { repo: string }) {
+// Demo y código: un link para cada uno
+function DemoRepoRow(p: Project & { url: string; repo: string }) {
   const links = [
     { label: "Demo", href: p.url },
     { label: "Código", href: p.repo },
   ];
 
   return (
-    <div className={`${rowClass} grid-cols-1 sm:grid-cols-[1fr_auto]`}>
+    <div className={rowClass}>
       <ProjectInfo {...p} />
 
       <ul className="flex items-baseline gap-3 whitespace-nowrap font-mono text-xs uppercase tracking-widest text-zinc-500 sm:col-start-2 sm:row-start-1 sm:row-span-3 sm:self-start sm:pt-4">
@@ -89,8 +97,8 @@ export default function Projects() {
         {projects.map((p, i) => (
           <li key={p.name} className="border-b border-white/10">
             <Reveal delay={i * 80}>
-              {p.repo ? (
-                <DemoRepoRow {...p} repo={p.repo} />
+              {p.url && p.repo ? (
+                <DemoRepoRow {...p} url={p.url} repo={p.repo} />
               ) : (
                 <LinkRow {...p} />
               )}

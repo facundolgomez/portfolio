@@ -1,7 +1,7 @@
 export type Project = {
   name: string;
   description: string;
-  url: string;
+  url?: string;
 
   repo?: string;
   tech: string[];
@@ -27,6 +27,7 @@ export const projects: Project[] = [
     description:
       "Sistema de gestión para club deportivo desarrollado como proyecto final de la materia Práctica Profesional Supervisada.",
     url: "https://github.com/francocallegari/PPS-Club-Deportivo",
+    repo: "https://github.com/francocallegari/PPS-Club-Deportivo",
     tech: ["React", ".NET", "C#"],
   },
   {
@@ -34,6 +35,7 @@ export const projects: Project[] = [
     description:
       "API REST para gestionar el registro y cuidado de mascotas en una guardería.",
     url: "https://github.com/facundolgomez/proyecto-web-API",
+    repo: "https://github.com/facundolgomez/proyecto-web-API",
     tech: [".NET", "C#"],
   },
   {
