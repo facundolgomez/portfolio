@@ -9,6 +9,13 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "MeCopa",
+    description:
+      "App para publicar planes de fin de semana en Rosario y sumarse a los de otras personas, con cupos, filtros por día, zona y categoría, y login con Google. La desarrollé de forma individual en menos de 90 minutos durante la hackatón de Supabase.",
+    url: "https://me-copa.vercel.app/",
+    tech: ["Next.js", "Supabase"],
+  },
+  {
     name: "DaleMesa",
     description:
       "App que muestra en tiempo real qué mesas están libres en bares y restaurantes, usando una cámara con IA para detectar la ocupación sin exponer la imagen del local. Desarrollada en equipo durante la hackatón Shippear 3.0.",
